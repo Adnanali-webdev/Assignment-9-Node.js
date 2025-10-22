@@ -1,0 +1,83 @@
+Q1)
+Question 1)
+Answer 1)
+
+Node.js follows a single-threaded, event-driven architecture, which allows it to handle multiple client requests efficiently without creating multiple threads for each request.
+
+ 1. Single-Threaded
+
+Node.js uses a single main thread to execute all JavaScript code.
+This means all operations — including handling requests — start from a single thread running on the V8 JavaScript Engine.
+However, Node.js is not limited by this because it uses non-blocking I/O and an event loop to manage concurrent operations.
+
+ 2. Event-Driven
+
+The entire architecture of Node.js is based on events and callbacks.
+When an I/O operation (like reading a file or making a network request) happens, Node.js does not block the main thread.
+Instead, it registers a callback for that event and moves on to handle other tasks.
+Once the operation completes, an event is emitted, and the corresponding callback function is executed through the event loop.
+
+ 3. Event Loop
+
+The event loop is the core component of Node.js that continuously checks for completed tasks and executes their callbacks.
+It ensures that non-blocking I/O operations can run in the background (handled by the libuv library) while the main thread continues processing new incoming requests.
+
+ 4. How It Works
+
+Node.js receives a client request.
+If it’s a simple task (like returning data), it’s processed immediately in the main thread.
+If it’s an I/O task (like reading from a file or database), it’s delegated to the libuv thread pool.
+When the task finishes, a callback is added to the event queue.
+The event loop picks it up and executes the callback on the main thread.
+Thus, many operations can be handled concurrently using just one main thread.
+
+ 5. Advantages
+
+Highly scalable — can handle thousands of concurrent requests.
+Efficient for I/O-intensive operations (API servers, real-time apps).
+Uses less memory since it doesn’t create a new thread for every request.
+
+ 6. Limitations
+
+Not ideal for CPU-intensive operations (like image processing or heavy computation) because they can block the event loop and delay other tasks.
+
+Question 2)
+Answer 2)
+The single-threaded, event-driven architecture of Node.js is highly suitable for I/O-heavy applications because it uses a non-blocking I/O model and an event loop to handle multiple input/output operations efficiently.
+
+In this architecture, Node.js does not create a new thread for every client request.
+Instead, all I/O operations (like reading files, database queries, or API calls) are delegated to the system’s background threads using the libuv library.
+While these operations are being processed, the main thread remains free to handle new incoming requests.
+
+When an I/O operation completes, its callback is added to the event queue, and the event loop executes it asynchronously.
+This allows Node.js to handle thousands of concurrent I/O operations efficiently without blocking or consuming too many system resources.
+
+Q2)
+Question 1)
+Answer 1)
+The Node.js module system is a way to organize, reuse, and share code by splitting a program into multiple independent files called modules.
+Each module in Node.js is a separate file that can export its functionality and import functions, objects, or variables from other modules.
+
+Node.js provides this system through the CommonJS module format, where:
+
+- Modules are imported using the require() function.
+- Modules are exported using module.exports or exports.
+
+* Types of Modules in Node.js:
+
+- Core Modules – Built-in modules like fs, http, path, etc.
+- Local Modules – Custom modules created by the user.
+- Third-party Modules – Installed using npm (Node Package Manager), e.g., express, mongoose.
+
+Question 2)
+Answer 2)
+In Node.js, modules are created by writing code in separate JavaScript files and using module.exports to share functionality.
+They are loaded into other files using the require() function.
+Node.js supports core, local, and third-party modules and automatically caches loaded modules for efficiency.
+
+Q5)
+Question 1)
+Answer 1)
+The OS module in Node.js provides a way to interact with the operating system on which the Node.js application is running.
+It helps you retrieve information about the system’s hardware and software environment, such as the CPU, memory, hostname, platform, and more.
+

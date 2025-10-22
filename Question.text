@@ -1,0 +1,18 @@
+Q1. Describe Node.js Architecture and Working
+Questions
+- Describe the single-threaded, event-driven architecture of Node.jsi
+- Why is this architecture suitable for I/O-heavy applications?
+Q2. Understanding the Node.js Module System
+Questions
+
+- What is the Node.js module system-
+- How are modules created and loaded in Node.js-
+- Create a simple custom module math.js that exports a function to add two numbers, and demonstrate
+  loading and using this module in a separate script.
+
+Q3: Write a Node.js script to read the contents of a file synchronously and log it to the console.
+Q4: Write a Node.js script to rename a file named oldFile.txt to newFile.txt.
+Q5. Working with OS Module
+Questions
+- What is the OS module in Node.js-
+- Write a script that logs the system's total memory and free memory using the os module.
